@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/CHANGELOG.md
+!/Prime.ps1
+!/Tests.ps1

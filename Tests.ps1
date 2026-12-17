@@ -23,4 +23,23 @@ $s = Get-PrimeSlots $c $b
 if ($s.Count -ne 14 -or $s[4].Model -ne 'FX') {throw 'Catalog'}
 $c.ModuleType14=2
 Assert-Rejected { Get-PrimeSlots $c $b }
+$board = [pscustomobject]@{}
+foreach ($i in 1..8) {
+    $board | Add-Member "ModeNew$i" 0
+    $board | Add-Member "Module$i" 'Unassigned'
+}
+$board.ModeNew1=2
+$board | Add-Member SceneNumberOfStates1 2
+foreach ($prefix in 'Scene1','State2Scene1') {
+    foreach ($j in 1..14) {
+        $board | Add-Member "$($prefix)_$($j)_Effect" $s[$j-1].Model
+        $board | Add-Member "$($prefix)_$($j)_Mode" 0
+        $board | Add-Member "$($prefix)Slot$($j)Preset" 'No Preset'
+    }
+}
+$board.State2Scene1_5_Mode=2
+$lines=Get-PrimeSwitches $board $s
+if ($lines.Count -ne 9 -or $lines[1] -notmatch 'FX Off') {throw 'Second state'}
+$board.Scene1_5_Effect='Unexpected'
+Assert-Rejected { Get-PrimeSwitches $board $s }
 'OK'

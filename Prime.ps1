@@ -24,7 +24,7 @@ function Convert-ParameterValue($Meta, $Value, [switch]$ToApi) {
     return $lo+($hi-$lo)*$Value
 }
 
-function Get-PrimeData([ValidateSet('object-properties/Evil/Gui','object-properties/Evil/API/Blocks','subtree/Evil/Engine/Patch','object-properties/Evil/Engine/Patch/Rig')]$Path) {
+function Get-PrimeData([ValidateSet('object-properties/Evil/Engine/FootSwitch','object-properties/Evil/Gui','object-properties/Evil/API/Blocks','subtree/Evil/Engine/Patch','object-properties/Evil/Engine/Patch/Rig')]$Path) {
     $json = & curl.exe -q --noproxy '*' -fsS --max-time 15 -w '\n%{http_code}' "http://headrushprime.local/api/v1/$Path"
     if ($LASTEXITCODE -ne 0 -or $json[-1] -ne '200') { throw "GET failed $Path" }
     ($json[0..($json.Count-2)] -join "`n") | ConvertFrom-Json -ErrorAction Stop
@@ -39,6 +39,39 @@ function Get-PrimeSlots($Chain,$Catalog) {
     }
 }
 
+function Get-PrimeSwitches($Board,$Slots) {
+    $keys = @($Board.psobject.Properties.Name -match '^ModeNew[0-9]+$')
+    if ($keys.Count -ne 8 -or $Slots.Count -ne 14) { throw 'Unexpected layout' }
+    foreach ($i in 1..8) {
+        $mode = $Board."ModeNew$i"
+        if ($mode -notin @(0,1,2)) { throw "Unknown switch mode $i" }
+        $label = $Board."FootSwitchText$i"
+        if ($mode -ne 2) {
+            $module = $Board."Module$i"
+            if (!$module) { throw "Missing module $i" }
+            "FS$i [$label] $(@('Toggle','Hold')[$mode]) $module"
+            continue
+        }
+        $states = $Board."SceneNumberOfStates$i"
+        if ($states -notin @(1,2)) { throw "Unknown states $i" }
+        foreach ($state in 1..$states) {
+            $prefix = if ($state -eq 1) { 'Scene' } else { 'State2Scene' }
+            $actions = foreach ($j in 1..14) {
+                $key = "$prefix$($i)_$j"
+                $model = $Board."$($key)_Effect"
+                $action = $Board."$($key)_Mode"
+                $preset = $Board."$prefix$($i)Slot$($j)Preset"
+                if ($model -cne $Slots[$j-1].Model -or $action -notin @(0,1,2) -or !$preset) {
+                    throw "Inconsistent scene $i state $state slot $j"
+                }
+                if ($action -ne 0 -or $preset -ne 'No Preset') {
+                    "#$j $model $(@('Keep','On','Off')[$action]) ($preset)"
+                }
+            }
+            "FS$i [$label] Scene $state | $($actions -join ', ')"
+        }
+    }
+}
 if ($MyInvocation.InvocationName -eq '.') { return }
 $ErrorActionPreference = 'Stop'
 if ($PatchFile -and $CatalogFile) {
@@ -50,6 +83,7 @@ else {
     if ($gui.DeviceName -notmatch '^HeadRush Prime(_\d+)?$' -or $gui.AppVersion -ne '5.2.0.2a405ee') { throw 'Unexpected device or firmware' }
     "Prime $($gui.AppVersion)"
     $catalog = Get-PrimeData object-properties/Evil/API/Blocks
+    $board = Get-PrimeData object-properties/Evil/Engine/FootSwitch
     $patch = Get-PrimeData subtree/Evil/Engine/Patch
 }
 $base = '/Evil/Engine/Patch/'
@@ -69,3 +103,4 @@ foreach ($key in 'HP','EQMid','EQMidF','EQHigh','EQHighF','EQLow','GateThresh','
     $x = Convert-ParameterValue $v.meta.properties.$key $v.value.$key
     "$key = $([math]::Round($x,2))"
 }
+if (!$PatchFile) { Get-PrimeSwitches $board $slots }

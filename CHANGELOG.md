@@ -1,4 +1,8 @@
-﻿# 0.3.0
+﻿# 0.4.0
+
+Simulación local de cadena vocal Dual con plan privado, control de dependencias de escenas, diferencias permitidas y ensayo de reversión. Sin escritura física.
+
+# 0.3.0
 
 Comparación de capturas, verificación SHA-256, recuperación de archivos locales y ensayo de reversión en memoria.
 

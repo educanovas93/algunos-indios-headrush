@@ -74,4 +74,30 @@ try {
     }
     [IO.Directory]::Delete($dir.FullName)
 }
+. "$PSScriptRoot\Preview.ps1"
+$hashes = @{'patch.json'='a';'FootSwitch.json'='b';'catalog.json'='c';'gui.json'='d'}
+$source = @{Rig='Demo';Hashes=$hashes}
+$plan = @{Source='Demo';Target='Demo B';CurrentMix=20;TargetMix=6;Hashes=$hashes.Clone()
+    RemoveSlots=@(1,2,3,4,6,7);ReleaseScenes=@(2,7);ReleaseToggle=8}
+Assert-PreviewPlan $plan $source
+$plan.Hashes['patch.json']='changed'
+Assert-Rejected { Assert-PreviewPlan $plan $source }
+$plan.Hashes['patch.json']='a'
+$plan.RemoveSlots[5]=14
+Assert-Rejected { Assert-PreviewPlan $plan $source }
+$plan.RemoveSlots[5]=7
+$paths = @('Name','Slots/5/Settings/Mix','Switches/2/Assignment','Switches/7/Assignment','Switches/8/Assignment')
+foreach ($i in $plan.RemoveSlots) { $paths += "Slots/$i/Block" }
+$diff = @($paths | ForEach-Object { [pscustomobject]@{Path="Root/$_"} })
+Assert-VirtualDelta $diff $plan
+$diff[1].Path='Root/Slots/14/Settings/Mix'
+Assert-Rejected { Assert-VirtualDelta $diff $plan }
+$scene = @{SceneNumberOfStates2=1;SceneDoubleSwitch2=0;ScenePathSwitch2=0;SceneExtAmp2=0;SceneMIDIOut2='--'}
+foreach ($j in 1..14) {
+    $scene."Scene2Slot$($j)Preset"='No Preset'
+    $scene."Scene2_$($j)_Mode"=0
+}
+Assert-VocalScene $scene 2 $plan.RemoveSlots
+$scene.Scene2_9_Mode=1
+Assert-Rejected { Assert-VocalScene $scene 2 $plan.RemoveSlots }
 'OK'

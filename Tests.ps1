@@ -42,4 +42,36 @@ $lines=Get-PrimeSwitches $board $s
 if ($lines.Count -ne 9 -or $lines[1] -notmatch 'FX Off') {throw 'Second state'}
 $board.Scene1_5_Effect='Unexpected'
 Assert-Rejected { Get-PrimeSwitches $board $s }
+. "$PSScriptRoot\Compare.ps1"
+$old = '{"a/b":{"Mix":0.13,"On":true},"list":[1,2]}' | ConvertFrom-Json
+$new = '{"a/b":{"Mix":0.05,"On":true},"list":[1,2]}' | ConvertFrom-Json
+$delta = @(Compare-Fields $old $new 'Root')
+if ($delta.Count -ne 1 -or $delta[0].Path -ne 'Root/a~1b/Mix') {throw 'Diff'}
+$restored = Undo-LocalChanges $new $old
+if ($restored.'a/b'.Mix -ne 0.13 -or $new.'a/b'.Mix -ne 0.05) {throw 'Undo'}
+$new | Add-Member extra 1
+Assert-Rejected { Undo-LocalChanges $new $old }
+$dir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
+try {
+    $fixture = @{
+        'gui.json'='{"DeviceName":"Test","AppVersion":"1"}'
+        'patch.json'='{"/Evil/Engine/Patch/Rig":{"value":{"PresetName":"Test"}}}'
+        'before.json'='{"PresetName":"Test"}'
+        'after.json'='{"PresetName":"Test"}'
+    }
+    foreach ($file in $fixture.Keys) {
+        $path = Join-Path $dir.FullName $file
+        Set-Content $path $fixture[$file] -Encoding ascii
+        Add-Content "$dir\SHA256.txt" "$((Get-FileHash $path).Hash)  $file" -Encoding ascii
+    }
+    $verified = Read-VerifiedCapture $dir.FullName
+    if ($verified.Rig -ne 'Test') {throw 'Fixture'}
+    Add-Content "$dir\patch.json" 'corrupt'
+    Assert-Rejected { Read-VerifiedCapture $dir.FullName }
+} finally {
+    foreach ($file in @($fixture.Keys) + 'SHA256.txt') {
+        Remove-Item -LiteralPath (Join-Path $dir.FullName $file) -ErrorAction SilentlyContinue
+    }
+    [IO.Directory]::Delete($dir.FullName)
+}
 'OK'

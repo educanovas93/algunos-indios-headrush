@@ -1,4 +1,8 @@
-﻿# 0.2.0
+﻿# 0.3.0
+
+Comparación de capturas, verificación SHA-256, recuperación de archivos locales y ensayo de reversión en memoria.
+
+# 0.2.0
 
 Inspección GET de pulsadores y escenas con validación de modelos y pruebas de segundo estado.
 

@@ -22,3 +22,15 @@ Convert-ParameterValue acepta meta.properties del campo y un número. Devuelve v
 Implementación propia sin código externo. De [Core Toolkit](https://github.com/venyavekk-dev/headrush-core-toolkit) (MIT) interesa contrastar catálogo y escenas. [HeadRush MCP](https://github.com/Haervwe/headrush-mcp) (MIT, Flex Prime) sirve de referencia para separar permisos y verificar lecturas. [RushLink](https://github.com/Rush-Link/RushLink-App) (MIT) queda para una posible interfaz. [Prime Controller](https://github.com/kokizzu/headrushprimectrl) documenta lecturas con esta versión en Prime grande y previsualización de escenas. Sin licencia identificada, no copiar. [Rigsmith](https://github.com/Gavinboley/rigsmith) (PolyForm Noncommercial) queda fuera del código, como referencia de reamping.
 
 Ver [reglas de operación](AGENTS.md). En vivo se consulta object-properties/Evil/Engine/FootSwitch para cruzar ocho pulsadores y hasta dos estados de escena con los 14 modelos. Los modos 0/1/2 se interpretan como mantener/activar/desactivar según [las notas de API](https://github.com/Haervwe/headrush-mcp/blob/main/docs/api.md), sin disparar escenas. El resumen no cubre MIDI, rutas ni pedales de expresión. Pendiente verificar salidas y exportación restaurable. Después, comparación y restauración antes de plantear edición, perfiles en lote o MCP.
+
+## Comparación y recuperación local
+
+Compare.ps1 recibe dos carpetas privadas con SHA256.txt. Primero la referencia, después la más reciente. Comprueba los hashes declarados, identidad, firmware, nombre y lecturas de control. Compara Patch completo, incluidos metadatos y objetos inactivos, y FootSwitch cuando existe en ambas. Las listas se comparan como una unidad. Las rutas escapan / como ~1 y ~ como ~0. El manifiesto detecta corrupción accidental, no autentica el origen.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\Compare.ps1 .\backups\base .\backups\actual -RecoverLocal
+~~~
+
+Sin -RecoverLocal solo compara. Con esa opción reconstruye los archivos verificados de la referencia en una carpeta nueva bajo backups y vuelve a comprobarlos. Para ensayos en memoria, cargar con dot sourcing y pasar dos objetos JSON a Undo-LocalChanges en orden actual, referencia. Devuelve una copia con los valores anteriores, rechaza cambios estructurales y comprueba el resultado. No hay transporte de escritura ni importación de estos JSON en la Prime.
+
+En firmware 5.2.0.2a405ee, GET /api/v1/object-meta/Evil/API/FileAccess solo anunció ls (lista de cadenas). No invocar métodos POST. [RushLink](https://github.com/Rush-Link/RushLink-App/blob/HEAD/src/pages/library-backup.tsx) también distingue el índice de archivos del contenido del rig cargado. [HeadRush](https://support.headrushfx.com/en/support/solutions/articles/69000835659-headrush-prime-and-core-new-ways-to-back-up-your-unit) describe Dropbox y almacenamiento externo. No se ha verificado por WiFi una copia completa recuperable. Mantener el requisito de USB Transfer previo a escritura.

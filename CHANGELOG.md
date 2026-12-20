@@ -1,4 +1,8 @@
-﻿# 0.4.0
+# Validación en la Prime
+
+Se verificó un respaldo por USB Transfer comparando archivos con SHA-256. Se creó una copia de un rig Dual con `saveRigAs` y se confirmó su identidad por lectura antes de editar. Se liberaron las asignaciones vocales previstas, se vaciaron los slots vocales autorizados y se ajustó el Mix de la reverb vocal. Tras `saveRig`, la lectura confirmó los cambios y la conservación de la guitarra y las salidas. Las capturas y los respaldos quedan fuera del repositorio público.
+
+# 0.4.0
 
 Simulación local de cadena vocal Dual con plan privado, control de dependencias de escenas, diferencias permitidas y ensayo de reversión. Sin escritura física.
 

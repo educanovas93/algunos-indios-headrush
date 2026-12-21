@@ -1,3 +1,7 @@
+# Prueba de inserción vocal
+
+Al insertar Vocal Distortion en un hueco de una cadena Dual, el firmware asignó automáticamente un pulsador libre. Se devolvió el pulsador a su estado anterior y se verificaron por lectura el bloque, la cadena de guitarra, las entradas, las salidas y las asignaciones tras guardar. Las capturas permanecen fuera del repositorio público.
+
 # Validación en la Prime
 
 Se verificó un respaldo por USB Transfer comparando archivos con SHA-256. Se creó una copia de un rig Dual con `saveRigAs` y se confirmó su identidad por lectura antes de editar. Se liberaron las asignaciones vocales previstas, se vaciaron los slots vocales autorizados y se ajustó el Mix de la reverb vocal. Tras `saveRig`, la lectura confirmó los cambios y la conservación de la guitarra y las salidas. Las capturas y los respaldos quedan fuera del repositorio público.

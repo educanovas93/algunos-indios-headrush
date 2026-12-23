@@ -1,3 +1,7 @@
+# Prueba vocal con ampli en Dual
+
+Se verificó en una copia que los modelos secundarios de overdrive, ampli y pantalla pueden ocupar huecos vocales sin alterar las instancias de guitarra. Se comprobó el ruteo, los bloques protegidos y las asignaciones de pulsadores después de guardar. La configuración y las capturas quedan en el respaldo privado.
+
 # Prueba de inserción vocal
 
 Al insertar Vocal Distortion en un hueco de una cadena Dual, el firmware asignó automáticamente un pulsador libre. Se devolvió el pulsador a su estado anterior y se verificaron por lectura el bloque, la cadena de guitarra, las entradas, las salidas y las asignaciones tras guardar. Las capturas permanecen fuera del repositorio público.

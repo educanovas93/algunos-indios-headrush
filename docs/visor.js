@@ -209,11 +209,13 @@ function drawHistory(entry) {
   el.replaceChildren(node("h2", "Historial", "section-title"));
   if (entry.source === "lab") {
     el.append(node("p", "Historial de diseño. Las comprobaciones de la pedalera aparecen en la biblioteca Prime.", "muted"));
-    for (const [title, body] of [
-      ["Diseño LAB", "Cadenas Dual independientes y referencias de voz y guitarra por canción."],
-      ["Escenas reversibles", "La segunda pisada vuelve a la base. Feeling Good recupera la ganancia vocal y alterna el megáfono en FS7."]
-    ]) {
-      const a = node("article"); a.append(node("h3", title), node("p", body, "muted")); el.append(a);
+    for (const item of entry.rig.history || []) {
+      const article = node("article");
+      article.append(node("h3", item.title));
+      const lines = node("ul");
+      lines.append(...item.lines.map(line => node("li", line)));
+      article.append(lines);
+      el.append(article);
     }
     return;
   }
@@ -242,8 +244,10 @@ function draw() {
   $("source-name").textContent = entry.source === "lab" ? "DISEÑO LAB" :
     selected === local.last ? "ÚLTIMA CAPTURA PRIME" : "INVENTARIO PRIME";
   $("routing").textContent = rig.routing || "Pendiente de captura";
-  $("rig-note").textContent = entry.source === "lab" ? rig.note || "" :
-    Object.hasOwn(local.rigs, rig.name) ? `${rig.name} · ${epoch(local.rigs[rig.name][0].capturedAt)}` : rig.name;
+  const capture = Object.hasOwn(local.rigs, rig.name) ? local.rigs[rig.name][0] : null;
+  $("rig-note").textContent = entry.source === "lab" ? rig.note || "" : [rig.name,
+    capture ? epoch(capture.capturedAt) : "", capture?.setlist || "",
+    rig.dirty ? "Cambios en la Prime sin guardar" : ""].filter(Boolean).join(" · ");
   $("chain-view").hidden = tab !== "chain";
   $("history-view").hidden = tab !== "history";
   $("tab-chain").setAttribute("aria-pressed", String(tab === "chain"));
@@ -282,7 +286,7 @@ function accept(snapshot) {
   }
   const name = snapshot.rig.name;
   const history = Object.hasOwn(local.rigs, name) ? local.rigs[name] : [];
-  const updated = [{ capturedAt: snapshot.capturedAt, rig: snapshot.rig }, ...history.filter(x => x.capturedAt !== snapshot.capturedAt)]
+  const updated = [{ capturedAt: snapshot.capturedAt, rig: snapshot.rig, setlist: validText(snapshot.setlist) ? snapshot.setlist : "" }, ...history.filter(x => x.capturedAt !== snapshot.capturedAt)]
     .sort((a, b) => Date.parse(b.capturedAt) - Date.parse(a.capturedAt)).slice(0, 12);
   local.rigs = { ...local.rigs, [name]: updated };
   const previousDate = local.capturedAt || "";

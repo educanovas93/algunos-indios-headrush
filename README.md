@@ -91,33 +91,37 @@ Los primeros `-AI` fueron ajustes sobre rigs existentes. La auditoría confirma 
 
 El diseño usa las salidas por rig registradas en la edición anterior como punto de partida. En Feeling Good, la guitarra auxiliar queda con la salida atenuada del rig anterior. Las cadenas son aproximaciones para tocar en directo con la Telecaster y la Jazzmaster. Los valores de compresión, niveles y ambiente quedan pendientes de escucha con el SM7B y la banda.
 
+Cada pulsador de sección tiene dos estados. La primera pisada cambia a la sección indicada. La siguiente restablece los bloques de la base de esa canción. Cuando hay dos secciones alternativas, cada pulsador también desactiva los efectos incompatibles de la otra. Los controles independientes de feedback, armonía, Wham y phaser conservan sus funciones. [Escenas de dos estados en la guía de HeadRush](https://cdn.inmusicbrands.com/Software/SGEE/HeadRush%20Prime%20-%20User%20Guide%20-%20v4.1.0.pdf#page=34)
+
+En Feeling Good, FS7 MEGAFONO alterna la distorsión filtrada y conserva la compresión y la reverb en ambos estados. La revisión de la edición anterior detectó una salida vocal atenuada y una pérdida de ganancia de compensación en el compresor. El diseño recupera ese nivel nominal en la salida vocal del rig. La escucha con el SM7B y el ajuste final de volumen quedan pendientes.
+
 Se generaron 23 archivos de rig y una setlist separada. Se validaron localmente los bloques, los rangos de parámetros, los pulsadores, las referencias entre rigs y la setlist. La copia sigue pendiente de importación y verificación física en la Prime.
 
 | # | Canción | Voz | Guitarra | Mandos |
 | --- | --- | --- | --- | --- |
-| 1 | Lonely Boy | Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | Wham → Round Fuzz → 59 Deluxe Gain Mod → 1x12 Tweed Lux → Tape Echo | FS3 RIFF · FS6 FUZZ · FS8 S-BEND |
+| 1 | Lonely Boy | Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | Wham → Round Fuzz → 59 Deluxe Gain Mod → 1x12 Tweed Lux → Tape Echo | FS6 FUZZ ↔ RIFF · FS8 S-BEND |
 | 2 | Under the Bridge | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Sin toma de guitarra en el arreglo | Voz base |
-| 3 | Best of You | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → D1 Dist → 92 Treadplate Raw → 4x12 Classic 30W → Graphic EQ | FS3 VERSO · FS6 ESTRIB |
-| 4 | Like a Stone | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Wham → Up Tune → Green JRC-OD → 82 Lead 800 50W → 4x12 65W → Tape Echo → Graphic EQ | FS1 WHAM · FS3 RITMO · FS6 Tape Echo · FS8 SOLO +3 |
-| 5 | Demons | De-Esser → Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | K Drive → 67 Black Duo → 2x12 Black Panel Duo | FS3 VERSO · FS6 ESTRIB |
-| 6 | Radioactive | Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | Oct Fuzz → 05 Tangerine 30 Ch2 → 4x12 Classic 30W → Graphic EQ | FS3 BASE · FS6 IMPACTO |
-| 7 | Do I Wanna Know? | Graphic EQ 2 → DynIII Comp → Vocal Harmony → AIR Delay → Eleven Reverb | Drop Tune → Round Fuzz → 59 Tweed Prince → 1x8 Custom → Graphic EQ | FS3 RIFF · FS4 GRAVE · FS6 OCT VOZ |
-| 8 | Los perros | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → Black Death → 05 Tangerine 30 Ch1 → 4x12 Classic 30W → Graphic EQ | FS3 BASE · FS6 PUNCH |
-| 9 | Marisol | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 68 Plexiglas 50W → 4x12 Green 25W → Graphic EQ | FS3 BASE · FS6 PUNCH |
-| 10 | Feeling Good | De-Esser → Graphic EQ 2 → DynIII Comp → Vocal Distortion → Eleven Reverb | 66 AC Hi Boost → 2x12 AC Blue | FS3 VOZ · FS6 MEGAFONO · FS7 MEGA ON/OFF |
-| 11 | Dani California | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Orange Phaser → Tri Fuzz → D1 Dist → 69 Plexiglas 100W → 4x12 Green 25W → AIR Reverb → Graphic EQ | FS3 ACOMP · FS4 ESTRIB · FS6 SOLO +3 · FS7 PHASER |
-| 12 | Matanza en el Hotel | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 82 Lead 800 50W → 4x12 65W → Graphic EQ | FS3 RIFF · FS6 EMPUJE |
-| 13 | R U Mine? | Graphic EQ 2 → DynIII Comp → Vocal Harmony → AIR Delay → Eleven Reverb | Round Fuzz → K Drive → 59 Tweed Deluxe → 1x12 Tweed Lux → Graphic EQ | FS3 RIFF · FS4 FUZZ +2 · FS6 OCT VOZ |
-| 14 | Reptilia | Greener 2 → 99 PV51 II Clean → 1x8 Custom → DynIII Comp → AIR Delay | Feedback → K Drive → D1 Dist → 65 Black SR → 4x10 Black SR → Graphic EQ | FS3 RITMO · FS5 INTRO FB · FS6 RIFF |
+| 3 | Best of You | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → D1 Dist → 92 Treadplate Raw → 4x12 Classic 30W → Graphic EQ | FS6 ESTRIB ↔ VERSO |
+| 4 | Like a Stone | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Wham → Up Tune → Green JRC-OD → 82 Lead 800 50W → 4x12 65W → Tape Echo → Graphic EQ | FS1 WHAM · FS6 Tape Echo · FS8 SOLO +3 ↔ RITMO |
+| 5 | Demons | De-Esser → Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | K Drive → 67 Black Duo → 2x12 Black Panel Duo | FS6 ESTRIB ↔ VERSO |
+| 6 | Radioactive | Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | Oct Fuzz → 05 Tangerine 30 Ch2 → 4x12 Classic 30W → Graphic EQ | FS6 IMPACTO ↔ BASE |
+| 7 | Do I Wanna Know? | Graphic EQ 2 → DynIII Comp → Vocal Harmony → AIR Delay → Eleven Reverb | Drop Tune → Round Fuzz → 59 Tweed Prince → 1x8 Custom → Graphic EQ | FS4 GRAVE ↔ RIFF · FS6 OCT VOZ |
+| 8 | Los perros | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → Black Death → 05 Tangerine 30 Ch1 → 4x12 Classic 30W → Graphic EQ | FS6 PUNCH ↔ BASE |
+| 9 | Marisol | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 68 Plexiglas 50W → 4x12 Green 25W → Graphic EQ | FS6 PUNCH ↔ BASE |
+| 10 | Feeling Good | De-Esser → Graphic EQ 2 → DynIII Comp → Vocal Distortion → Eleven Reverb | 66 AC Hi Boost → 2x12 AC Blue | FS7 MEGAFONO ↔ VOZ |
+| 11 | Dani California | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Orange Phaser → Tri Fuzz → D1 Dist → 69 Plexiglas 100W → 4x12 Green 25W → AIR Reverb → Graphic EQ | FS4 ESTRIB ↔ ACOMP · FS6 SOLO +3 ↔ ACOMP · FS7 PHASER |
+| 12 | Matanza en el Hotel | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 82 Lead 800 50W → 4x12 65W → Graphic EQ | FS6 EMPUJE ↔ RIFF |
+| 13 | R U Mine? | Graphic EQ 2 → DynIII Comp → Vocal Harmony → AIR Delay → Eleven Reverb | Round Fuzz → K Drive → 59 Tweed Deluxe → 1x12 Tweed Lux → Graphic EQ | FS4 FUZZ +2 ↔ RIFF · FS6 OCT VOZ |
+| 14 | Reptilia | Greener 2 → 99 PV51 II Clean → 1x8 Custom → DynIII Comp → AIR Delay | Feedback → K Drive → D1 Dist → 65 Black SR → 4x10 Black SR → Graphic EQ | FS5 INTRO FB · FS6 RIFF ↔ RITMO |
 | 15 | Can't Stop | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Sin toma de guitarra en el arreglo | Voz base |
-| 16 | Lapsus | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 89 SL-100 Crunch → 4x12 Green 25W → Graphic EQ | FS3 BASE · FS6 PUNCH |
-| 17 | Arabella | Graphic EQ 2 → DynIII Comp → Vocal Harmony → AIR Delay → Eleven Reverb | Round Fuzz → Black Death → 69 Plexiglas 100W → 4x12 Green 25W → Graphic EQ | FS3 RIFF · FS5 OCT VOZ · FS6 SOLO +3 |
-| 18 | Bailaremos | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → Black Death → 68 Plexiglas 50W → 4x12 Green 25W → Tape Echo → Graphic EQ | FS3 RITMO · FS6 SOLO +3 |
-| 19 | The Pretender | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | D1 Dist → 66 AC Hi Boost → 2x12 AC Blue → AIR Reverb → Graphic EQ | FS3 INTRO · FS6 BANDA |
-| 20 | Como si fueras a morir mañana | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → 64 Black Lux Norm → 1x12 Black Panel Lux → Tape Echo → Graphic EQ | FS3 VERSO · FS6 ESTRIB |
-| 21 | Seven Nation Army | Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | Drop Tune → Tri Fuzz → 67 Black Duo → 2x12 Black Panel Duo → Graphic EQ | FS3 OCTAVA · FS4 SOLO +2 · FS6 GUITARRA |
+| 16 | Lapsus | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 89 SL-100 Crunch → 4x12 Green 25W → Graphic EQ | FS6 PUNCH ↔ BASE |
+| 17 | Arabella | Graphic EQ 2 → DynIII Comp → Vocal Harmony → AIR Delay → Eleven Reverb | Round Fuzz → Black Death → 69 Plexiglas 100W → 4x12 Green 25W → Graphic EQ | FS5 OCT VOZ · FS6 SOLO +3 ↔ RIFF |
+| 18 | Bailaremos | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → Black Death → 68 Plexiglas 50W → 4x12 Green 25W → Tape Echo → Graphic EQ | FS6 SOLO +3 ↔ RITMO |
+| 19 | The Pretender | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | D1 Dist → 66 AC Hi Boost → 2x12 AC Blue → AIR Reverb → Graphic EQ | FS6 BANDA ↔ INTRO |
+| 20 | Como si fueras a morir mañana | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | K Drive → 64 Black Lux Norm → 1x12 Black Panel Lux → Tape Echo → Graphic EQ | FS6 ESTRIB ↔ VERSO |
+| 21 | Seven Nation Army | Graphic EQ 2 → DynIII Comp → AIR Delay → Eleven Reverb | Drop Tune → Tri Fuzz → 67 Black Duo → 2x12 Black Panel Duo → Graphic EQ | FS4 SOLO +2 ↔ OCTAVA · FS6 GUITARRA ↔ OCTAVA |
 | 22 | Can't Take My Eyes Off You | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Sin toma de guitarra en el arreglo | Voz base |
-| 23 | When the Sun Goes Down | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 05 Tangerine 30 Ch1 → 2x12 B30 → Graphic EQ | FS3 INTRO · FS6 BANDA |
+| 23 | When the Sun Goes Down | De-Esser → Graphic EQ 2 → DynIII Comp → Eleven Reverb | Black Death → 05 Tangerine 30 Ch1 → 2x12 B30 → Graphic EQ | FS6 BANDA ↔ INTRO |
 
 ### Referencias de las decisiones
 

@@ -17,6 +17,14 @@ La API interna puede cambiar. Se comprobó 5.2.0.2a405ee. El cliente usa GET en 
 
 Convert-ParameterValue acepta meta.properties del campo y un número. Devuelve valor físico continuo o, con -ToApi, comprueba rango y grid desde minimum antes de normalizar. Sin normalizeAlgo usa interpolación lineal para los campos estudiados. Con 6 usa mínimo por (máximo/mínimo) elevado al valor API e inversa logarítmica. Se contrastaron puntos de entrada vocal, no toda la curva. No aplicar a otros campos sin verificar. Se rechazan algoritmos explícitos distintos de 6, incluido Time de AIR Reverb (10).
 
+## Visor de directo
+
+Abre el [visor de directo en GitHub Pages](https://educanovas93.github.io/algunos-indios-headrush/). La biblioteca LAB presenta las 23 canciones con sus cadenas, pulsadores y escenas. Selecciona un bloque para ver los ajustes. Los diseños LAB y las capturas de la Prime tienen su propio filtro.
+
+En Windows, abre **Actualizar Prime.cmd** desde esta carpeta con HeadRush Remote activo. El visor recibe el inventario y los detalles del rig que está cargado. Selecciona otro rig en la pedalera y vuelve a abrir el acceso cuando quieras registrar otra cadena. Si el navegador no abre la captura automáticamente, importa el último JSON de `backups/visor-prime` desde el botón **Importar captura**.
+
+El historial compara las últimas 12 capturas por rig en ese navegador. Incluye sustituciones de bloques, ajustes, cambios de pulsador, colores y acciones de escenas. El colector usa exclusivamente GET a la Prime en la LAN. Los datos viajan localmente al navegador y se guardan en la carpeta privada y en el almacenamiento del navegador. La web de GitHub Pages sirve la interfaz y la biblioteca de diseño.
+
 ## Referencias y próximos pasos
 
 Implementación propia sin código externo. De [Core Toolkit](https://github.com/venyavekk-dev/headrush-core-toolkit) (MIT) interesa contrastar catálogo y escenas. [HeadRush MCP](https://github.com/Haervwe/headrush-mcp) (MIT, Flex Prime) sirve de referencia para separar permisos y verificar lecturas. [RushLink](https://github.com/Rush-Link/RushLink-App) (MIT) queda para una posible interfaz. [Prime Controller](https://github.com/kokizzu/headrushprimectrl) documenta lecturas con esta versión en Prime grande y previsualización de escenas. Sin licencia identificada, no copiar. [Rigsmith](https://github.com/Gavinboley/rigsmith) (PolyForm Noncommercial) queda fuera del código, como referencia de reamping.

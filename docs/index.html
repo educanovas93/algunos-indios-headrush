@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self'">
+  <title>Algunos Indios · Visor HeadRush</title>
+  <link rel="stylesheet" href="visor.css">
+  <script defer src="visor.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Algunos Indios, inicio"><span class="mark" aria-hidden="true">≋</span><span>ALGUNOS INDIOS<small>HEADRUSH PRIME</small></span></a>
+    <div class="top-actions">
+      <button id="refresh" class="secondary" type="button" title="Cómo actualizar desde la pedalera">↻ Leer Prime</button>
+      <label class="primary file-action" for="import-file">↑ Importar captura</label>
+      <input id="import-file" class="visually-hidden" type="file" accept=".json,application/json">
+    </div>
+  </header>
+  <main class="workspace">
+    <nav class="library" aria-label="Biblioteca de rigs">
+      <div class="nav-title"><h2>Rigs</h2><span id="rig-count" class="count"></span></div>
+      <div class="filters" aria-label="Origen del rig">
+        <button data-filter="all" aria-pressed="true">Todos</button><button data-filter="lab" aria-pressed="false">LAB</button><button data-filter="prime" aria-pressed="false">Prime</button>
+      </div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar canción" aria-label="Buscar canción"></label>
+      <div id="rig-list" class="rig-list"></div>
+    </nav>
+    <div class="main">
+      <div class="rig-head">
+        <div>
+          <div class="eyebrow"><span id="source-name">BIBLIOTECA LAB</span><span id="routing" class="route"></span></div>
+          <h1 id="rig-name">Visor de rigs</h1>
+          <p id="rig-note"></p>
+        </div>
+        <div class="mode-label"><span></span> Solo lectura</div>
+      </div>
+      <div class="tabs" aria-label="Información del rig">
+        <button id="tab-chain" type="button" aria-pressed="true">Cadena</button>
+        <button id="tab-history" type="button" aria-pressed="false">Historial</button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="chain-view" aria-label="Cadena y pulsadores">
+        <div class="board">
+          <div class="section-title"><h2>Cadena de señal</h2><span id="block-count"></span></div>
+          <div id="lanes"></div>
+        </div>
+        <div class="board switches">
+          <div class="section-title"><h2>Pulsadores</h2><span id="switch-count"></span></div>
+          <div id="switches" class="switch-grid"></div>
+        </div>
+      </section>
+      <section id="history-view" class="board history" aria-label="Historial de cambios" hidden></section>
+    </div>
+    <aside id="inspector" class="inspector" aria-label="Ajustes del elemento seleccionado"></aside>
+  </main>
+  <footer><span>Algunos Indios · Visor de directo</span><a href="https://github.com/educanovas93/algunos-indios-headrush">Documentación en GitHub ↗</a></footer>
+  <dialog id="refresh-dialog" aria-labelledby="refresh-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar">×</button></form>
+    <h2 id="refresh-title">Leer la pedalera</h2>
+    <p>En el ordenador del estudio, abre <strong>Actualizar Prime.cmd</strong> con HeadRush Remote activo. El visor se abre con la cadena del rig que esté seleccionado y el inventario de la Prime.</p>
+    <p>Si la captura no se abre automáticamente, usa <strong>Importar captura</strong> y elige el JSON de <code>backups/visor-prime</code>. El navegador guarda cada versión que importas en este dispositivo.</p>
+    <p>Las capturas se quedan en tu ordenador. Para actualizar otro rig, selecciónalo primero en la pedalera.</p>
+    <a href="https://github.com/educanovas93/algunos-indios-headrush#visor-de-directo">Ver instrucciones ↗</a>
+  </dialog>
+</body>
+</html>
